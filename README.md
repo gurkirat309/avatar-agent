@@ -73,7 +73,7 @@ A public site can't use the Windows voice, so the hosted page plays the rehearse
                                                     ▼
                   voice engine: sound + the exact time of every phoneme
                                                     ▼
-                mouth: 24 shapes, blended, on the same clock as the sound
+                mouth: 25 shapes, blended, on the same clock as the sound
 ```
 
 - **The mouth** ([mouth.js](public/mouth.js)) turns timed phonemes into eight controls such as jaw, rounding, lip press and tongue. Neighbouring sounds blend, so the *t* in "too" is rounder than the *t* in "tea". Lips always fully meet on *p*, *b* and *m*, however fast she talks.
