@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouth chart: Nell</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body class="chart">
+<header><a href="/">Back to Nell</a><h1>Mouth chart</h1>
+<p>Every sound English makes, as Nell's mouth makes it. Sounds on the same card share one shape, so your eyes cannot separate them. The rest of the sentence has to.</p></header>
+<main id="grid"></main>
+<script type="module">
+import { Face } from './face.js';
+import { SHAPES } from './mouth.js';
+const cards = [['pbm', 'p  b  m', 'pat, bat, mat'], ['fv', 'f  v', 'fan, van'], ['th', 'th', 'thin, this'], ['tdn', 't  d  n', 'tip, dip, nip'], ['l', 'l', 'lip'], ['sz', 's  z', 'sue, zoo'],
+  ['sh', 'sh  ch  j', 'shop, chop, job'], ['kg', 'k  g  ng', 'coat, goat (made far back, almost hidden)'], ['r', 'r', 'red'], ['w', 'w', 'wet'], ['iy', 'ee', 'see'], ['ih', 'i', 'sit'],
+  ['eh', 'e', 'bed'], ['ae', 'a', 'cat'], ['aa', 'ah', 'hot'], ['ah', 'u', 'cup'], ['ao', 'aw', 'thought'], ['o', 'oh', 'go'], ['uw', 'oo', 'blue'], ['er', 'er', 'bird']];
+for (const [id, label, words] of cards) {
+  const el = document.createElement('figure');
+  const cap = document.createElement('figcaption'); const b = document.createElement('b'); b.textContent = label; cap.append(b, words);
+  el.append(cap); grid.append(el);
+  const f = new Face(el, { still: true }); el.prepend(f.svg);
+  f.now.speak = 1; f.now.tilt = 0; f.mouth = { ...SHAPES[id] }; f.view = [170, 300, 260, 230]; f.draw(0, 0);
+}
+</script>
+</body>
+</html>

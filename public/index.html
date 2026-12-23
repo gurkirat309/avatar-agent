@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nell: lip-reading practice with a face</title>
+<meta name="description" content="A live conversation with Nell, a retired theatre prompter who teaches you to read lips by slowly losing her voice.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app" data-stage="door">
+  <section class="stage" aria-label="Nell">
+    <button class="face" id="face" type="button" aria-label="Nell. Press to interrupt her."></button>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="door" id="door">
+    <h1>Nell will lose her voice. Keep up.</h1>
+    <p class="lede">She spent thirty-one years mouthing forgotten lines to actors from the wings. Now she teaches lip-reading. You talk, she answers, and each time you follow her she gets quieter, until only her face is left.</p>
+    <h2>Where shall we practise?</h2>
+    <div class="scenes" id="scenes"></div>
+    <p class="fine" id="fine"></p>
+    <p class="fine">Nell is an AI character, for practice only. <a href="shapes.html">See the mouth chart</a></p>
+  </section>
+
+  <section class="talk" id="talk" hidden>
+    <header class="top">
+      <h2 id="title"></h2>
+      <ol class="pips" id="pips" aria-label="Lines read"></ol>
+      <button class="quiet" id="leave" type="button">Leave scene</button>
+    </header>
+    <div class="words" aria-live="polite">
+      <p class="say" id="say"></p>
+      <p class="line" id="line"></p>
+      <p class="note" id="note"></p>
+      <p class="you" id="you"></p>
+    </div>
+    <div class="helps" id="helps" role="group" aria-label="Ask her for help">
+      <button type="button" data-help="again">Again</button>
+      <button type="button" data-help="slower">Slower</button>
+      <button type="button" data-help="another">Another way</button>
+      <button type="button" data-help="word">One word</button>
+      <button type="button" data-help="tell">Tell me</button>
+    </div>
+    <form class="answer" id="answer">
+      <button class="mic" id="mic" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="micText">Mic off</span></button>
+      <label class="sr" for="text">Your answer</label>
+      <input id="text" autocomplete="off" maxlength="300" placeholder="Or type your answer">
+      <button class="send" type="submit">Answer</button>
+    </form>
+    <div class="settings">
+      <fieldset class="voice"><legend>Her voice</legend>
+        <label><input type="radio" name="voice" value="0"><span>Full</span></label>
+        <label><input type="radio" name="voice" value="1"><span>Low</span></label>
+        <label><input type="radio" name="voice" value="2"><span>Whisper</span></label>
+        <label><input type="radio" name="voice" value="3"><span>Lips only</span></label>
+      </fieldset>
+      <label class="switch"><input type="checkbox" id="closer"><span>Lean in</span></label>
+    </div>
+  </section>
+
+  <section class="end" id="end" hidden>
+    <h2 id="score"></h2>
+    <p id="how"></p>
+    <div id="twins"></div>
+    <button class="big" id="another" type="button">Play another scene</button>
+    <form class="tester" id="tester">
+      <h3>Trying this for the person who built it?</h3>
+      <label for="who">Your name</label><input id="who" autocomplete="off" maxlength="80">
+      <label for="thoughts">What was hard, odd or good?</label><textarea id="thoughts" rows="3" maxlength="2000"></textarea>
+      <button type="submit">Save my notes and this conversation</button>
+      <p class="fine" id="saved" role="status">Saved as a file on this computer only.</p>
+    </form>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

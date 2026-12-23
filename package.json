@@ -1,0 +1,18 @@
+{
+  "name": "nell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nell, a lip-reading partner with a face: a live talking avatar that fades her own voice to silence.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "record": "node scripts/record.js"
+  },
+  "devDependencies": {
+    "cmu-pronouncing-dictionary": "^3.0.0"
+  }
+}
