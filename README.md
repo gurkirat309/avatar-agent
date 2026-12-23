@@ -2,7 +2,11 @@
 
 **A lip-reading partner with a face.** You have a live conversation with Nell, and every time you understand her she gets quieter, until there is no sound at all and only her face is left.
 
-![Nell and the four scenes you can practise](docs/start.png)
+### ▶ [Talk to Nell: nell-lip-reading.vercel.app](https://nell-lip-reading.vercel.app)
+
+Nothing to install. Best in Chrome or Edge with the sound on. If your microphone doesn't work, type.
+
+[![Nell and the four scenes you can practise](docs/start.png)](https://nell-lip-reading.vercel.app)
 
 ## Who she is
 
@@ -59,7 +63,7 @@ For live conversation, copy `.env.example` to `.env`, put your key in it, and st
 
 ### The hosted version
 
-A public site can't use the Windows voice, so the hosted page plays the rehearsed scenes from recorded clips and runs entirely in the browser. It has no server and no key. After changing a scene, run `npm install` and `npm run record` on Windows to record the clips again.
+[nell-lip-reading.vercel.app](https://nell-lip-reading.vercel.app) plays the rehearsed scenes only. A public site can't use the Windows voice, so it uses recorded clips and runs entirely in the browser. It has no server and no key. After changing a scene, run `npm install` and `npm run record` on Windows to record the clips again.
 
 ## How it works
 
